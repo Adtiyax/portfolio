@@ -1,31 +1,42 @@
 const texts = [
+    "Final Year CSE Student",
     "Full Stack Developer",
     "AI Enthusiast",
     "React Developer",
-    "Machine Learning Learner"
+    "Future Software Engineer"
 ];
 
 let count = 0;
 let index = 0;
-let currentText = "";
-let letter = "";
 
-(function type(){
+function type() {
 
-    if(count === texts.length){
+    if (count === texts.length) {
         count = 0;
     }
 
-    currentText = texts[count];
-    letter = currentText.slice(0, ++index);
+    let currentText = texts[count];
+    let letter = currentText.slice(0, ++index);
 
     document.getElementById("typing").textContent = letter;
 
-    if(letter.length === currentText.length){
+    if (letter.length === currentText.length) {
         count++;
         index = 0;
+        setTimeout(type, 1200);
+    } else {
+        setTimeout(type, 120);
     }
+}
 
-    setTimeout(type, 150);
+type();
 
-})();
+ScrollReveal().reveal(
+'.project-card,.skill-card,.edu-card,.card',
+{
+    delay:200,
+    distance:'50px',
+    duration:1000,
+    origin:'bottom'
+}
+);
